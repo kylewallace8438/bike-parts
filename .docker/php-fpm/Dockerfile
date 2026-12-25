@@ -23,7 +23,8 @@ WORKDIR /var/www
 # Install Redis extension (using PECL with increased timeout)
 RUN pear config-set php_ini /usr/local/etc/php/php.ini && \
     pecl channel-update pecl.php.net && \
-    echo "" | pecl install redis
+    echo "" | pecl install redis && \
+    docker-php-ext-enable redis
 
 # Create host-matching user (UID=1000 matches host "kyle").
 # PHP-FPM workers will drop to this user; master still runs as root

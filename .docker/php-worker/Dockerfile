@@ -18,7 +18,8 @@ RUN docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd
 # Install Redis extension (using PECL with increased timeout)
 RUN pear config-set php_ini /usr/local/etc/php/php.ini && \
     pecl channel-update pecl.php.net && \
-    echo "" | pecl install redis
+    echo "" | pecl install redis && \
+    docker-php-ext-enable redis
 
 # Install Composer
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
