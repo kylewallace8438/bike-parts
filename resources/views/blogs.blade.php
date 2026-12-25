@@ -194,7 +194,7 @@
                                                     <p class="blog-desc">{{ $blog->short_description }}</p>
                                                     <a href="blog-details.html" class="video-btn">
                                                     </a>
-                                                    <span class="date-time">{{ $blog->posted_at->format('d M Y') }}</span>
+                                                    <span class="date-time">{{ $blog->posted_at?->format('d M Y') }}</span>
                                                 </div>
                                             </div>
                                         </li>
