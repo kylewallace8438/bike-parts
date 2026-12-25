@@ -51,7 +51,8 @@ WORKDIR /var/www
 # Install Redis extension (using PECL with increased timeout)
 RUN pear config-set php_ini /usr/local/etc/php/php.ini && \
     pecl channel-update pecl.php.net && \
-    echo "" | pecl install redis
+    echo "" | pecl install redis && \
+    docker-php-ext-enable redis
 
 # Create host-matching user (UID=1000 matches host "kyle") so files
 # written inside the container are owned by the host user.
